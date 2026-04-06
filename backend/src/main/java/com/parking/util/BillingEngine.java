@@ -5,7 +5,6 @@ import com.parking.model.UserProfile;
 import java.sql.*;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,57 +33,56 @@ public class BillingEngine {
     }
     
     public static BillResult calculateExitFee(Connection conn, String plate) throws SQLException {
-        // Load active parking
-        String activeSql = "SELECT * FROM active_parkings WHERE plate_number = ?";
-        PreparedStatement ps = conn.prepareStatement(activeSql);
-        ps.setString(1, plate);
-        ResultSet rs = ps.executeQuery();
-        if (!rs.next()) {
-            throw new SQLException("No active parking found for plate: " + plate);
-        }
         ActiveParking active = new ActiveParking();
-        active.setParkingId(rs.getInt("parking_id"));
-        active.setSlotId(rs.getInt("slot_id"));
-        active.setPlateNumber(rs.getString("plate_number"));
-        active.setVehicleType(rs.getString("vehicle_type"));
-        active.setDriverName(rs.getString("driver_name"));
-        active.setUserType(rs.getString("user_type"));
-        active.setEntryTime(rs.getTimestamp("entry_time").toLocalDateTime());
-        if (rs.getTimestamp("prepaid_exit_time") != null) {
-            active.setPrepaidExitTime(rs.getTimestamp("prepaid_exit_time").toLocalDateTime());
-        }
-        active.setIsValidated(rs.getBoolean("is_validated"));
-        active.setIsValet(rs.getBoolean("is_valet"));
-        rs.close();
-        ps.close();
         
-        // Load user profile if exists
+        // Block 1: Load active parking (Safe Try-With-Resources)
+        String activeSql = "SELECT * FROM active_parkings WHERE plate_number = ?";
+        try (PreparedStatement ps = conn.prepareStatement(activeSql)) {
+            ps.setString(1, plate);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new SQLException("No active parking found for plate: " + plate);
+                }
+                active.setParkingId(rs.getInt("parking_id"));
+                active.setSlotId(rs.getInt("slot_id"));
+                active.setPlateNumber(rs.getString("plate_number"));
+                active.setVehicleType(rs.getString("vehicle_type"));
+                active.setDriverName(rs.getString("driver_name"));
+                active.setUserType(rs.getString("user_type"));
+                active.setEntryTime(rs.getTimestamp("entry_time").toLocalDateTime());
+                if (rs.getTimestamp("prepaid_exit_time") != null) {
+                    active.setPrepaidExitTime(rs.getTimestamp("prepaid_exit_time").toLocalDateTime());
+                }
+                active.setIsValidated(rs.getBoolean("is_validated"));
+                active.setIsValet(rs.getBoolean("is_valet"));
+            }
+        }
+        
+        // Block 2: Load user profile if exists (Safe Try-With-Resources)
         UserProfile user = null;
         String userSql = "SELECT * FROM user_profiles WHERE plate_number = ?";
-        ps = conn.prepareStatement(userSql);
-        ps.setString(1, plate);
-        rs = ps.executeQuery();
-        if (rs.next()) {
-            user = new UserProfile();
-            user.setUserId(rs.getInt("user_id"));
-            user.setPlateNumber(rs.getString("plate_number"));
-            user.setDriverName(rs.getString("driver_name"));
-            user.setUserType(rs.getString("user_type"));
-            user.setBillingId(rs.getString("billing_id"));
+        try (PreparedStatement ps = conn.prepareStatement(userSql)) {
+            ps.setString(1, plate);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    user = new UserProfile();
+                    user.setUserId(rs.getInt("user_id"));
+                    user.setPlateNumber(rs.getString("plate_number"));
+                    user.setDriverName(rs.getString("driver_name"));
+                    user.setUserType(rs.getString("user_type"));
+                    user.setBillingId(rs.getString("billing_id"));
+                }
+            }
         }
-        rs.close();
-        ps.close();
         
-        // Load billing config
+        // Block 3: Load billing config (Safe Try-With-Resources)
         Map<String, Double> config = new HashMap<>();
         String configSql = "SELECT config_key, config_value FROM billing_config";
-        Statement stmt = conn.createStatement();
-        rs = stmt.executeQuery(configSql);
-        while (rs.next()) {
-            config.put(rs.getString("config_key"), rs.getDouble("config_value"));
+        try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(configSql)) {
+            while (rs.next()) {
+                config.put(rs.getString("config_key"), rs.getDouble("config_value"));
+            }
         }
-        rs.close();
-        stmt.close();
         
         double bikeRate = config.getOrDefault("BIKE_RATE", 20.0);
         double carRate = config.getOrDefault("CAR_RATE", 50.0);
@@ -93,7 +91,6 @@ public class BillingEngine {
         double overstayMultiplier = config.getOrDefault("OVERSTAY_MULTIPLIER", 2.0);
         double validationHours = config.getOrDefault("VALIDATION_HOURS", 2.0);
         
-        // Base rate by vehicle type
         double baseRate;
         switch (active.getVehicleType().toUpperCase()) {
             case "BIKE": baseRate = bikeRate; break;
@@ -117,7 +114,7 @@ public class BillingEngine {
             fee = hoursParked * baseRate;
             if (isValet) fee += valetFee;
             feeType = "HOTEL_BILL";
-        } else { // GUEST
+        } else {
             if (active.getPrepaidExitTime() != null && now.isBefore(active.getPrepaidExitTime()) && !active.getIsValidated()) {
                 fee = 0;
                 feeType = "PREPAID";

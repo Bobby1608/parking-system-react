@@ -18,7 +18,8 @@ import com.parking.model.ActiveParking;
 public class SlotDAO {
     
     public Integer getAvailableSlotForType(Connection conn, String slotType) throws SQLException {
-        String sql = "SELECT MIN(slot_id) FROM parking_slots WHERE slot_type = ? AND is_occupied = FALSE";
+        // FIX: Added FOR UPDATE to lock the row while we assign it. Prevents double-booking!
+        String sql = "SELECT MIN(slot_id) FROM parking_slots WHERE slot_type = ? AND is_occupied = FALSE FOR UPDATE";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, slotType);
             ResultSet rs = ps.executeQuery();
@@ -30,15 +31,10 @@ public class SlotDAO {
         }
     }
     
-    /**
-     * occupySlot: Now stripped of Transaction logic. 
-     * The Servlet handles commit/rollback.
-     */
     public void occupySlot(Connection conn, int slotId, String plate, String vehicleType, 
                            String driverName, String userType, boolean isValet, 
                            LocalDateTime prepaidExitTime) throws SQLException {
         
-        // Step 1: Insert into active_parkings
         String insertActive = "INSERT INTO active_parkings (slot_id, plate_number, vehicle_type, driver_name, user_type, entry_time, prepaid_exit_time, is_valet) VALUES (?, ?, ?, ?, ?, NOW(), ?, ?)";
         try (PreparedStatement ps = conn.prepareStatement(insertActive)) {
             ps.setInt(1, slotId);
@@ -57,34 +53,25 @@ public class SlotDAO {
             ps.executeUpdate();
         }
         
-        // Step 2: Update parking_slots
         String updateSlot = "UPDATE parking_slots SET is_occupied = TRUE WHERE slot_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(updateSlot)) {
             ps.setInt(1, slotId);
             ps.executeUpdate();
         }
-        // No conn.commit() or setAutoCommit here!
     }
     
-    /**
-     * freeSlot: Now stripped of Transaction logic.
-     * The Servlet handles commit/rollback.
-     */
     public void freeSlot(Connection conn, int slotId) throws SQLException {
-        // Step 1: Remove from active_parkings
         String deleteActive = "DELETE FROM active_parkings WHERE slot_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(deleteActive)) {
             ps.setInt(1, slotId);
             ps.executeUpdate();
         }
         
-        // Step 2: Mark slot as available
         String updateSlot = "UPDATE parking_slots SET is_occupied = FALSE WHERE slot_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(updateSlot)) {
             ps.setInt(1, slotId);
             ps.executeUpdate();
         }
-        // No conn.commit() or setAutoCommit here!
     }
     
     public List<Object> getAllSlotsStatus(Connection conn) throws SQLException {

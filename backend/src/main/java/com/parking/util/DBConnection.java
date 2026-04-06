@@ -1,36 +1,49 @@
 package com.parking.util;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import java.io.InputStream;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
 public class DBConnection {
     private static DBConnection instance;
-    private Properties props;
-    
+    private HikariDataSource dataSource;
+
     private DBConnection() {
-        props = new Properties();
         try (InputStream input = getClass().getClassLoader().getResourceAsStream("db.properties")) {
+            Properties props = new Properties();
             props.load(input);
-            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            HikariConfig config = new HikariConfig();
+            config.setJdbcUrl(props.getProperty("db.url"));
+            config.setUsername(props.getProperty("db.username"));
+            config.setPassword(props.getProperty("db.password"));
+            config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+            
+            // Pool settings - The magic that stops the database from crashing
+            config.setMaximumPoolSize(10);
+            config.setMinimumIdle(2);
+            config.setConnectionTimeout(30000);
+            config.setIdleTimeout(600000);
+            config.setMaxLifetime(1800000);
+            
+            dataSource = new HikariDataSource(config);
         } catch (Exception e) {
-            throw new RuntimeException("Failed to load database properties", e);
+            throw new RuntimeException("Failed to initialize connection pool", e);
         }
     }
-    
+
     public static synchronized DBConnection getInstance() {
         if (instance == null) {
             instance = new DBConnection();
         }
         return instance;
     }
-    
+
     public Connection getConnection() throws SQLException {
-        String url = props.getProperty("db.url");
-        String user = props.getProperty("db.username");
-        String password = props.getProperty("db.password");
-        return DriverManager.getConnection(url, user, password);
+        // Returns a pooled connection instantly instead of building a new one
+        return dataSource.getConnection(); 
     }
 }

@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/parking-backend/static/css/main.cd1ff085.css",
-    "main.js": "/parking-backend/static/js/main.3b7edc08.js",
+    "main.css": "/parking-backend/static/css/main.2ef47043.css",
+    "main.js": "/parking-backend/static/js/main.e0a29162.js",
     "index.html": "/parking-backend/index.html",
-    "main.cd1ff085.css.map": "/parking-backend/static/css/main.cd1ff085.css.map",
-    "main.3b7edc08.js.map": "/parking-backend/static/js/main.3b7edc08.js.map"
+    "main.2ef47043.css.map": "/parking-backend/static/css/main.2ef47043.css.map",
+    "main.e0a29162.js.map": "/parking-backend/static/js/main.e0a29162.js.map"
   },
   "entrypoints": [
-    "static/css/main.cd1ff085.css",
-    "static/js/main.3b7edc08.js"
+    "static/css/main.2ef47043.css",
+    "static/js/main.e0a29162.js"
   ]
 }

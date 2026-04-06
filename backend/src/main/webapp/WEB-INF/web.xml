@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+    <display-name>Parking Backend</display-name>
+    
+    <filter>
+        <filter-name>CorsFilter</filter-name>
+        <filter-class>com.parking.filter.CorsFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CorsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- API Servlets -->
+    <servlet>
+        <servlet-name>StatusServlet</servlet-name>
+        <servlet-class>com.parking.servlet.StatusServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StatusServlet</servlet-name>
+        <url-pattern>/api/status</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>ParkVehicleServlet</servlet-name>
+        <servlet-class>com.parking.servlet.ParkVehicleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ParkVehicleServlet</servlet-name>
+        <url-pattern>/api/park</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>RemoveVehicleServlet</servlet-name>
+        <servlet-class>com.parking.servlet.RemoveVehicleServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RemoveVehicleServlet</servlet-name>
+        <url-pattern>/api/remove</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>ValidateServlet</servlet-name>
+        <servlet-class>com.parking.servlet.ValidateServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ValidateServlet</servlet-name>
+        <url-pattern>/api/validate</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>FindCarServlet</servlet-name>
+        <servlet-class>com.parking.servlet.FindCarServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FindCarServlet</servlet-name>
+        <url-pattern>/api/find</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>RegisterUserServlet</servlet-name>
+        <servlet-class>com.parking.servlet.RegisterUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterUserServlet</servlet-name>
+        <url-pattern>/api/register</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>AnalyticsServlet</servlet-name>
+        <servlet-class>com.parking.servlet.AnalyticsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AnalyticsServlet</servlet-name>
+        <url-pattern>/api/analytics</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>UserListServlet</servlet-name>
+        <servlet-class>com.parking.servlet.UserListServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserListServlet</servlet-name>
+        <url-pattern>/api/users</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>SlotDetailsServlet</servlet-name>
+        <servlet-class>com.parking.servlet.SlotDetailsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SlotDetailsServlet</servlet-name>
+        <url-pattern>/api/slot</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>WaitingQueueServlet</servlet-name>
+        <servlet-class>com.parking.servlet.WaitingQueueServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>WaitingQueueServlet</servlet-name>
+        <url-pattern>/api/queue</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Catch-all for React Router -->
+    <servlet>
+        <servlet-name>IndexServlet</servlet-name>
+        <servlet-class>com.parking.servlet.IndexServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>IndexServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+</web-app>

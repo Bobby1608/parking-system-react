@@ -1,0 +1,517 @@
+/* -------------------------------------------------------------------------- 
+   GLOBAL DESIGN SYSTEM – CYBERPUNK GLASSMORPHISM (PREMIUM EDITION)
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --neon-cyan: #00f5ff;
+  --neon-blue: #3d7eff;
+  --neon-green: #00ff9d;
+  --neon-amber: #ffb627;
+  --neon-red: #ff4d6d;
+  --glass-bg: rgba(15, 20, 35, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #f0f4ff;
+  --text-secondary: rgba(200, 210, 230, 0.75);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+/* Master Background & Soft Overlay */
+body, #root {
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  /* Lighter overlay to let your beautiful background pop */
+  background: rgba(10, 15, 30, 0.4); 
+  z-index: 0;
+  pointer-events: none;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* -------------------------------------------------------------------------- 
+   PREMIUM CURVED GLASSMORPHISM
+   -------------------------------------------------------------------------- */
+.glass, .metric-card, .chart-container, .user-table-wrapper, .floor-header {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  /* Soft lighting on top edge, darker shadow below */
+  border: 1px solid var(--glass-border) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Scrollbar - Super Sleek */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 245, 255, 0.5); }
+
+/* Typography Glows */
+.metric-number, .slot-card .plate, .live-clock, .pie-center-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-shadow: 0 0 15px currentColor;
+}
+
+/* -------------------------------------------------------------------------- 
+   FLOATING LAYOUT (SIDEBAR & CONTROL PANEL)
+   -------------------------------------------------------------------------- */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 1100;
+  background: rgba(10, 15, 25, 0.5) !important;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,245,255,0.2);
+}
+
+.sidebar {
+  position: fixed;
+  /* Floating away from edges */
+  left: 20px !important;
+  top: 84px !important;
+  bottom: 20px !important;
+  height: calc(100vh - 104px) !important;
+  width: 260px;
+  padding: 1.5rem 0;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 24px !important;
+  background: rgba(10, 15, 25, 0.55) !important;
+  backdrop-filter: blur(16px) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.control-panel {
+  position: fixed;
+  /* Floating away from edges */
+  right: 20px !important;
+  top: 84px !important;
+  bottom: 20px !important;
+  height: calc(100vh - 104px) !important;
+  width: 340px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid var(--glass-border) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 24px !important;
+  background: rgba(10, 15, 25, 0.55) !important;
+  backdrop-filter: blur(16px) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Keep main content centered between the floating islands */
+.main-content {
+  margin-left: 300px !important; 
+  margin-right: 380px !important;
+  margin-top: 84px !important;
+  padding: 0 !important; /* Let the internal grid handle spacing */
+}
+
+.logo { height: 36px; width: auto; }
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  margin-left: 12px;
+}
+.live-clock {
+  font-size: 1.5rem;
+  color: var(--neon-cyan);
+  background: rgba(0,245,255,0.08);
+  padding: 0.25rem 1.25rem;
+  border-radius: 40px;
+  letter-spacing: 0.05em;
+}
+
+/* Nav Links */
+.nav-link-custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.8rem 1.5rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  margin: 4px 10px;
+  border-radius: 12px;
+}
+.nav-link-custom.active {
+  background: rgba(255,255,255,0.08);
+  color: var(--neon-cyan);
+  box-shadow: inset 3px 0 0 var(--neon-cyan);
+}
+.nav-link-custom:hover:not(.active) {
+  background: rgba(255,255,255,0.04);
+  color: white;
+}
+
+/* -------------------------------------------------------------------------- 
+   INPUTS & BUTTONS (PILL SHAPES)
+   -------------------------------------------------------------------------- */
+.form-control-custom {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+  border-radius: 16px !important;
+  height: 46px;
+  padding: 0 16px;
+  color: var(--text-primary) !important;
+  font-size: 0.9rem;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+  transition: all 0.3s;
+}
+.form-control-custom:focus {
+  background: rgba(0, 0, 0, 0.6) !important;
+  outline: none;
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 0 4px rgba(0,245,255,0.15), inset 0 2px 4px rgba(0,0,0,0.5) !important;
+}
+
+.btn-primary-neon {
+  background: linear-gradient(135deg, #00f5ff, #0077ff);
+  border: none;
+  border-radius: 16px !important;
+  height: 48px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #000; /* Dark text on bright button for contrast */
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0,245,255,0.3);
+}
+.btn-primary-neon:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,245,255,0.5);
+}
+
+.btn-outline-neon, .btn-outline-danger {
+  border-radius: 16px !important;
+  height: 42px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-outline-neon {
+  background: rgba(0,245,255,0.05) !important;
+  border: 1px solid rgba(0,245,255,0.4) !important;
+  color: var(--neon-cyan) !important;
+}
+.btn-outline-neon:hover {
+  background: rgba(0,245,255,0.15) !important;
+  box-shadow: 0 0 15px rgba(0,245,255,0.3);
+}
+.btn-outline-danger {
+  background: rgba(255,77,109,0.05) !important;
+  border: 1px solid rgba(255,77,109,0.4) !important;
+  color: var(--neon-red) !important;
+}
+.btn-outline-danger:hover {
+  background: rgba(255,77,109,0.15) !important;
+  box-shadow: 0 0 15px rgba(255,77,109,0.3);
+}
+
+.lpr-sim {
+  background: rgba(0, 245, 255, 0.05) !important;
+  border: 1px dashed var(--neon-cyan) !important;
+  color: var(--neon-cyan) !important;
+  width: 100%;
+  border-radius: 16px !important;
+  margin-top: 8px;
+  height: 40px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+.lpr-sim:hover {
+  background: rgba(0, 245, 255, 0.15) !important;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+}
+
+/* -------------------------------------------------------------------------- 
+   METRICS & DASHBOARD
+   -------------------------------------------------------------------------- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.metric-card {
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.metric-card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6) !important;
+}
+.metric-number { font-size: 2.5rem; margin-bottom: 0.25rem; }
+.metric-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); }
+
+.metric-card.total-slots { border-left-color: var(--neon-blue) !important; }
+.metric-card.total-slots .metric-number { color: var(--neon-blue); }
+.metric-card.occupied { border-left-color: var(--neon-amber) !important; }
+.metric-card.occupied .metric-number { color: var(--neon-amber); }
+.metric-card.available { border-left-color: var(--neon-green) !important; }
+.metric-card.available .metric-number { color: var(--neon-green); }
+.metric-card.queue { border-left-color: var(--neon-red) !important; }
+.metric-card.queue .metric-number { color: var(--neon-red); }
+
+/* -------------------------------------------------------------------------- 
+   SLOT CARDS (THE PODS)
+   -------------------------------------------------------------------------- */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 16px;
+}
+.slot-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.75;
+  border-radius: 24px !important;
+  background: rgba(10, 15, 25, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+}
+.slot-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.slot-card.available {
+  background: rgba(0,245,255,0.03);
+  border: 1px dashed rgba(0,245,255,0.3);
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { box-shadow: 0 0 8px rgba(0,245,255,0.1); border-color: rgba(0,245,255,0.2); }
+  50% { box-shadow: 0 0 20px rgba(0,245,255,0.4); border-color: rgba(0,245,255,0.6); }
+}
+
+.slot-card.occupied {
+  border: 1px solid rgba(61,126,255,0.3);
+}
+.slot-card .vehicle-img {
+  width: 65px;
+  height: auto;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(61,126,255,0.4));
+  transition: filter 0.2s;
+}
+
+.just-occupied .vehicle-img {
+  animation: driveIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes driveIn {
+  0% { opacity: 0; transform: scale(0.3) translateY(-30px); }
+  60% { opacity: 1; transform: scale(1.1) translateY(5px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.slot-card.overstay {
+  animation: overstayPulse 1.5s infinite;
+  border: 1px solid transparent;
+}
+@keyframes overstayPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,77,109,0.5), inset 0 0 0 1px rgba(255,77,109,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255,77,109,0), inset 0 0 0 2px rgba(255,77,109,0.8); }
+}
+
+.slot-card.reserved {
+  border: 1px solid rgba(255,182,39,0.4);
+  background: rgba(255,182,39,0.05);
+}
+
+.slot-card .plate {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0,0,0,0.7);
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-top: 8px;
+  color: var(--neon-blue);
+  border: 1px solid rgba(61,126,255,0.3);
+}
+
+/* -------------------------------------------------------------------------- 
+   TABS & HEADERS
+   -------------------------------------------------------------------------- */
+.floor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.floor-tab {
+  padding: 10px 24px !important;
+  border-radius: 30px !important;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-secondary);
+  transition: all 0.3s;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.floor-tab:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+.floor-tab.active {
+  background: linear-gradient(135deg, rgba(61,126,255,0.4), rgba(0,245,255,0.1));
+  border-color: rgba(0,245,255,0.5);
+  color: var(--neon-cyan);
+  box-shadow: 0 4px 15px rgba(0,245,255,0.2);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--neon-cyan);
+  transition: all 0.2s;
+}
+.section-header:hover {
+  background: rgba(0,245,255,0.05);
+}
+.section-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 4px;
+}
+.section-content.open { max-height: 800px; padding-bottom: 16px; }
+
+/* -------------------------------------------------------------------------- 
+   ANALYTICS & TABLES
+   -------------------------------------------------------------------------- */
+.chart-container {
+  padding: 1.5rem !important;
+  margin-bottom: 1.5rem;
+}
+.recharts-cartesian-grid line { stroke: rgba(255,255,255,0.05); }
+.recharts-tooltip-wrapper {
+  background: rgba(10,15,25,0.95) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--neon-cyan);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+.pie-center-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  color: var(--neon-cyan);
+  pointer-events: none;
+}
+
+.user-table th {
+  background: rgba(0,0,0,0.3);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  padding: 1.2rem;
+}
+.user-table td { padding: 1rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+
+/* -------------------------------------------------------------------------- 
+   MOBILE RESPONSIVENESS (Fixes for smaller screens)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .main-content { margin-right: 20px !important; }
+  .control-panel { display: none; /* In a real app, you'd make this a slide-out drawer */ }
+}
+@media (max-width: 992px) {
+  .sidebar { transform: translateX(-120%); }
+  .main-content { margin-left: 20px !important; margin-right: 20px !important; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.user-table-wrapper {
+  width: 100%;
+  overflow-x: auto; 
+  -webkit-overflow-scrolling: touch;
+}
+
+.user-table {
+  width: 100%;
+  min-width: 700px; /* Ensures the table doesn't squish too much */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.user-table th, .user-table td {
+  white-space: nowrap; /* Keeps data on one line for better legibility */
+}
+
+/* 2. Sleek Empty Slot Refinement (High-Tech Landing Bay) */
+.slot-card.available {
+  background: rgba(0, 245, 255, 0.02) !important;
+  border: 1.5px dashed rgba(0, 245, 255, 0.15) !important;
+  animation: none !important; /* Disabling the old breathe animation for a cleaner look */
+  transition: all 0.4s ease;
+}
+
+.slot-card.available:hover {
+  background: rgba(0, 245, 255, 0.08) !important;
+  border-color: rgba(0, 245, 255, 0.5) !important;
+  box-shadow: inset 0 0 20px rgba(0, 245, 255, 0.1), 0 0 15px rgba(0, 245, 255, 0.1) !important;
+}
+
+/* 3. Slot Number Fade on Empty Slots */
+.slot-card.available .slot-number {
+  color: rgba(0, 245, 255, 0.4) !important;
+}
+
+/* 4. Highlight Effect (Find Car Functionality) */
+.slot-highlight {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.6) !important;
+  transform: scale(1.1) translateY(-10px) !important;
+  z-index: 10;
+}
+
+/* 5. Responsive Scrollbar for the Sidebar/Control Panel */
+.sidebar::-webkit-scrollbar, .control-panel::-webkit-scrollbar {
+  width: 4px;
+}

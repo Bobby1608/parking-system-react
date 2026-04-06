@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/parking-backend/static/css/main.cd1ff085.css",
+    "main.js": "/parking-backend/static/js/main.3b7edc08.js",
+    "index.html": "/parking-backend/index.html",
+    "main.cd1ff085.css.map": "/parking-backend/static/css/main.cd1ff085.css.map",
+    "main.3b7edc08.js.map": "/parking-backend/static/js/main.3b7edc08.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cd1ff085.css",
+    "static/js/main.3b7edc08.js"
+  ]
+}

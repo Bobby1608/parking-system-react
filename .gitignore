@@ -1,0 +1,16 @@
+# Node and Frontend
+frontend/node_modules/
+frontend/build/
+.env
+
+# Java and Maven
+backend/target/
+*.class
+*.war
+
+# IDE specific files
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
